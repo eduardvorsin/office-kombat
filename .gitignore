@@ -1,0 +1,31 @@
+# Godot 4+ cache & export credentials
+.godot/
+/android/
+export_credentials.cfg
+
+# Gameplay recordings & raw/draft art sources (not used at runtime)
+/video_demo_gameplay/
+/assets/sprites/stages/source_photos/
+/assets/sprites/references/
+/assets/sprites/fighters/_backups_4x4/
+/assets/sprites/stages/backups/
+
+# Ignore desktop exports (>100 MB), but keep build/web/ tracked for Render.com hosting
+/build/*
+!/build/.gdignore
+!/build/web/
+/build/web/*.import
+
+# Node, env secrets & OS / IDE local files
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/

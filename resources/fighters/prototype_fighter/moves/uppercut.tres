@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"uppercut"
+display_name = "Uppercut"
+category = 1
+required_stance = 1
+priority = 50
+trigger_button = 16
+required_relative_dir = 0
+startup_frames = 7
+active_frames = 5
+recovery_frames = 20
+hit_level = 1
+damage = 120
+chip_damage = 10
+hitstun_frames = 28
+blockstun_frames = 8
+hitstop_frames = 10
+block_hitstop_frames = 6
+pushback_x = 220.0
+block_pushback_x = 190.0
+knockdown = true
+launch_velocity_y = -440.0
+screen_shake = 9.0
+hitbox_offset = Vector2(26, -66)
+hitbox_size = Vector2(34, 66)

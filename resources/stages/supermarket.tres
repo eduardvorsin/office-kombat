@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_data.gd" id="1_stage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stages/stage_supermarket.png" id="2_bg"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = &"supermarket"
+display_name = "SUPERMARKET"
+location = "CHECKOUT #3  •  TEA AISLE"
+background = ExtResource("2_bg")
+light_tint = Color(1, 0.98, 0.94, 1)
+music_track = &"stage_supermarket"

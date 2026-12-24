@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"flash_rush"
+display_name = "Flash Rush"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 128
+required_relative_dir = 0
+input_sequence = Array[int]([2, 1, 13])
+buffer_window_frames = 22
+startup_frames = 6
+active_frames = 12
+recovery_frames = 14
+hit_level = 1
+damage = 95
+chip_damage = 10
+hitstun_frames = 22
+blockstun_frames = 10
+hitstop_frames = 7
+block_hitstop_frames = 5
+pushback_x = 225.0
+block_pushback_x = 170.0
+knockdown = true
+launch_velocity_y = -210.0
+screen_shake = 6.5
+hitbox_offset = Vector2(26, -48)
+hitbox_size = Vector2(40, 42)
+spawns_projectile = false
+apply_dash_during_active = true
+active_velocity_x = 415.0
+startup_color = Color(0.82, 0.35, 1, 0.6)
+active_color = Color(0.95, 0.25, 0.85, 0.9)
+recovery_color = Color(0.7, 0.7, 0.8, 0.35)

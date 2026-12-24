@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"coffee_toss"
+display_name = "Coffee Toss"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 32
+required_relative_dir = 0
+input_sequence = Array[int]([4, 1, 11])
+buffer_window_frames = 15
+startup_frames = 10
+active_frames = 4
+recovery_frames = 18
+hit_level = 0
+damage = 85
+chip_damage = 9
+hitstun_frames = 18
+blockstun_frames = 12
+hitstop_frames = 6
+block_hitstop_frames = 4
+pushback_x = 180.0
+block_pushback_x = 140.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 4.5
+hitbox_offset = Vector2(18, -43)
+hitbox_size = Vector2(14, 14)
+spawns_projectile = true
+projectile_spawn_offset = Vector2(20, -43)
+projectile_speed = 240.0
+projectile_size = Vector2(18, 10)
+projectile_lifetime_frames = 180
+projectile_color = Color(1, 0.68, 0.15, 1)
+apply_dash_during_active = false
+active_velocity_x = 0.0
+startup_color = Color(1, 0.55, 0.1, 0.75)
+active_color = Color(1, 0.9, 0.35, 0.65)
+recovery_color = Color(0.7, 0.7, 0.8, 0.3)

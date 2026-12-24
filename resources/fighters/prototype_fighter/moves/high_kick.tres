@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"high_kick"
+display_name = "High Kick"
+category = 0
+required_stance = 0
+priority = 10
+trigger_button = 64
+required_relative_dir = 0
+startup_frames = 8
+active_frames = 4
+recovery_frames = 13
+hit_level = 0
+damage = 82
+chip_damage = 5
+hitstun_frames = 19
+blockstun_frames = 10
+hitstop_frames = 6
+block_hitstop_frames = 4
+pushback_x = 230.0
+block_pushback_x = 170.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 5.0
+hitbox_offset = Vector2(40, -70)
+hitbox_size = Vector2(46, 18)

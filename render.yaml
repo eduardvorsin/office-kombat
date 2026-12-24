@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: office-kombat
+    runtime: node
+    plan: free
+    buildCommand: node --check relay_server/node/server.mjs
+    startCommand: node relay_server/node/server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

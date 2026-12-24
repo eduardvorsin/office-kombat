@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"sweep"
+display_name = "Sweep"
+category = 1
+required_stance = 0
+priority = 50
+trigger_button = 128
+required_relative_dir = -1
+startup_frames = 8
+active_frames = 5
+recovery_frames = 19
+hit_level = 2
+damage = 90
+chip_damage = 6
+hitstun_frames = 24
+blockstun_frames = 7
+hitstop_frames = 7
+block_hitstop_frames = 5
+pushback_x = 140.0
+block_pushback_x = 120.0
+knockdown = true
+launch_velocity_y = -180.0
+screen_shake = 6.0
+hitbox_offset = Vector2(40, -12)
+hitbox_size = Vector2(50, 18)

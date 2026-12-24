@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FatalityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fatality_data.gd" id="1_fatality"]
+
+[resource]
+script = ExtResource("1_fatality")
+fatality_id = &"subwoofer_drop"
+display_name = "SUBWOOFER APOCALYPSE!"
+input_hint = "BACK, BACK, DOWN + HK (Close/Sweep)"
+input_sequence = Array[int]([2, 2, 4, 12])
+buffer_window_frames = 96
+min_distance = 0.0
+max_distance = 165.0
+sequence_duration_frames = 145
+impact_frame = 50
+ignore_block_held = true
+visual_style = &"bass_sonic"
+theme_color = Color(0.22, 0.82, 1, 1)

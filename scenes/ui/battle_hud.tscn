@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c1le4xko2rubu"]
+
+[ext_resource type="Script" uid="uid://c1xhvjajv4bgl" path="res://scripts/ui/battle_hud.gd" id="1_dy3po"]
+
+[node name="BattleHUD" type="CanvasLayer" unique_id=2038866231]
+script = ExtResource("1_dy3po")
+
+[node name="Root" type="Control" parent="." unique_id=1038242979]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnnouncerLabel" type="Label" parent="Root" unique_id=1307799562]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SubAnnouncerLabel" type="Label" parent="Root" unique_id=906109152]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="RematchButton" type="Button" parent="Root" unique_id=1772178641]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

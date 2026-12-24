@@ -1,0 +1,13 @@
+{
+  "name": "office-kombat-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency WebSocket binary relay & static host for Office Kombat cross-play (Web <-> PC)",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

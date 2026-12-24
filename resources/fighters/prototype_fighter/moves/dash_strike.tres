@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MoveData" format=3 uid="uid://d3cb4wvswiqjk"]
+
+[ext_resource type="Script" uid="uid://do7n8x38mf161" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"dash_strike"
+display_name = "Deadline Dash"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 128
+input_sequence = Array[int]([2, 1, 13])
+buffer_window_frames = 22
+startup_frames = 8
+active_frames = 12
+recovery_frames = 16
+hit_level = 1
+damage = 102
+chip_damage = 11
+hitstun_frames = 22
+blockstun_frames = 10
+hitstop_frames = 8
+block_hitstop_frames = 5
+pushback_x = 240.0
+block_pushback_x = 180.0
+knockdown = true
+launch_velocity_y = -210.0
+screen_shake = 7.0
+hitbox_offset = Vector2(28, -50)
+hitbox_size = Vector2(42, 46)
+apply_dash_during_active = true
+active_velocity_x = 370.0
+startup_color = Color(0.95, 0.35, 0.95, 0.6)
+active_color = Color(1, 0.15, 0.55, 0.9)

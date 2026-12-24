@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"high_punch"
+display_name = "Quick Jab"
+category = 0
+required_stance = 0
+priority = 10
+trigger_button = 16
+required_relative_dir = 0
+startup_frames = 3
+active_frames = 3
+recovery_frames = 7
+hit_level = 0
+damage = 38
+chip_damage = 0
+hitstun_frames = 16
+blockstun_frames = 7
+hitstop_frames = 4
+block_hitstop_frames = 3
+pushback_x = 118.0
+block_pushback_x = 115.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 2.2
+hitbox_offset = Vector2(30, -66)
+hitbox_size = Vector2(34, 15)

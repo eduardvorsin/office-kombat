@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"overdrive_tiger_blitz"
+display_name = "Apex Cat Blitz"
+category = 5
+required_stance = 3
+priority = 200
+trigger_button = 48
+required_relative_dir = 0
+input_sequence = Array[int]([])
+buffer_window_frames = 15
+startup_frames = 6
+active_frames = 14
+recovery_frames = 16
+hit_level = 1
+damage = 196
+chip_damage = 22
+hitstun_frames = 28
+blockstun_frames = 14
+hitstop_frames = 10
+block_hitstop_frames = 6
+pushback_x = 265.0
+block_pushback_x = 185.0
+knockdown = true
+launch_velocity_y = -265.0
+screen_shake = 10.0
+hitbox_offset = Vector2(30, -50)
+hitbox_size = Vector2(46, 50)
+spawns_projectile = false
+apply_dash_during_active = true
+active_velocity_x = 485.0
+is_super_move = true
+meter_cost = 1000
+chord_buttons_mask = 48
+startup_invincible_frames = 14
+super_aura_color = Color(1, 0.68, 0.2, 1)
+startup_color = Color(1, 0.72, 0.22, 0.75)
+active_color = Color(1, 0.92, 0.35, 0.95)
+recovery_color = Color(0.8, 0.65, 0.45, 0.35)

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"jump_kick"
+display_name = "Jump Kick"
+category = 2
+required_stance = 2
+priority = 20
+trigger_button = 64
+required_relative_dir = 0
+startup_frames = 5
+active_frames = 10
+recovery_frames = 8
+hit_level = 3
+damage = 80
+chip_damage = 6
+hitstun_frames = 22
+blockstun_frames = 10
+hitstop_frames = 6
+block_hitstop_frames = 4
+pushback_x = 150.0
+block_pushback_x = 150.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 5.5
+hitbox_offset = Vector2(28, -26)
+hitbox_size = Vector2(42, 30)

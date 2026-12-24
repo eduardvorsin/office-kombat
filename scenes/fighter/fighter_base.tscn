@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dy08jmb1oxb5e"]
+
+[ext_resource type="Script" uid="uid://ducwolfno0d0g" path="res://scripts/fighter/fighter.gd" id="1_n3rw3"]
+[ext_resource type="Script" uid="uid://dxx6tjjeco206" path="res://scripts/fighter/states/state_machine.gd" id="2_7kgkc"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/fighter_data.tres" id="2_be2us"]
+[ext_resource type="Script" uid="uid://dv2d1io1iqbrc" path="res://scripts/fighter/states/idle_state.gd" id="3_o4wsv"]
+[ext_resource type="Script" uid="uid://d1or7lf0tffbs" path="res://scripts/fighter/states/walk_state.gd" id="4_6qvkg"]
+[ext_resource type="Script" uid="uid://duwyp7sd5aw0s" path="res://scripts/fighter/states/crouch_state.gd" id="5_yepdh"]
+[ext_resource type="Script" uid="uid://bdbqowkyeguvv" path="res://scripts/fighter/states/jump_state.gd" id="6_bfhmu"]
+[ext_resource type="Script" uid="uid://dy4whbrorkqj" path="res://scripts/fighter/states/attack_state.gd" id="7_bfhmu"]
+[ext_resource type="Script" uid="uid://bsvo6igx4gyra" path="res://scripts/fighter/states/block_state.gd" id="8_be2us"]
+[ext_resource type="Script" uid="uid://dy310ctv4pfsy" path="res://scripts/fighter/states/hitstun_state.gd" id="9_sw24p"]
+[ext_resource type="Script" uid="uid://0y5d1l86jguu" path="res://scripts/combat/hurtbox.gd" id="10_rnv7g"]
+[ext_resource type="Script" uid="uid://bxmsh6d3uf4v6" path="res://scripts/combat/hitbox.gd" id="11_myqoj"]
+[ext_resource type="Script" uid="uid://c842nu3k5gukk" path="res://scripts/fighter/states/dizzy_state.gd" id="11_rnv7g"]
+[ext_resource type="Script" uid="uid://btq7gkjc0dubw" path="res://scripts/fighter/states/dead_state.gd" id="12_myqoj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfo0a"]
+size = Vector2(24, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulbgc"]
+size = Vector2(24, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnkp2"]
+
+[node name="Fighter" type="CharacterBody2D" unique_id=641000056]
+script = ExtResource("1_n3rw3")
+fighter_data = ExtResource("2_be2us")
+
+[node name="PushboxShape" type="CollisionShape2D" parent="." unique_id=464544751]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_wfo0a")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1446316561]
+
+[node name="BodyRect" type="ColorRect" parent="Visuals" unique_id=2119410420]
+offset_left = -12.0
+offset_top = -56.0
+offset_right = 12.0
+
+[node name="FacingMarker" type="ColorRect" parent="Visuals" unique_id=1282708911]
+offset_left = 6.0
+offset_top = -46.0
+offset_right = 14.0
+offset_bottom = -40.0
+color = Color(1, 1, 0, 1)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1968931019]
+script = ExtResource("2_7kgkc")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=715370281]
+script = ExtResource("3_o4wsv")
+
+[node name="WalkState" type="Node" parent="StateMachine" unique_id=467923113]
+script = ExtResource("4_6qvkg")
+
+[node name="CrouchState" type="Node" parent="StateMachine" unique_id=278489328]
+script = ExtResource("5_yepdh")
+
+[node name="JumpState" type="Node" parent="StateMachine" unique_id=1172939354]
+script = ExtResource("6_bfhmu")
+
+[node name="AttackState" type="Node" parent="StateMachine" unique_id=1401273251]
+script = ExtResource("7_bfhmu")
+
+[node name="BlockState" type="Node" parent="StateMachine" unique_id=1265727373]
+script = ExtResource("8_be2us")
+
+[node name="HitstunState" type="Node" parent="StateMachine" unique_id=359467709]
+script = ExtResource("9_sw24p")
+
+[node name="DizzyState" type="Node" parent="StateMachine" unique_id=1672541973]
+script = ExtResource("11_rnv7g")
+
+[node name="DeadState" type="Node" parent="StateMachine" unique_id=381835425]
+script = ExtResource("12_myqoj")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=174237498]
+script = ExtResource("10_rnv7g")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox" unique_id=219227830]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_ulbgc")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=888693410]
+script = ExtResource("11_myqoj")
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox" unique_id=216232012]
+shape = SubResource("RectangleShape2D_gnkp2")
+
+[node name="HitboxVisual" type="ColorRect" parent="Hitbox" unique_id=792173998]
+offset_right = 40.0
+offset_bottom = 40.0

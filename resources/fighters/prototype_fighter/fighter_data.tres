@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://digsllqhg21b5"]
+
+[ext_resource type="Script" uid="uid://d1wwqmhkql8gk" path="res://scripts/data/fighter_data.gd" id="1_fighter_script"]
+[ext_resource type="Script" uid="uid://do7n8x38mf161" path="res://scripts/data/move_data.gd" id="2_move_script"]
+[ext_resource type="Script" uid="uid://btwr6jn2nivwp" path="res://scripts/data/fatality_data.gd" id="3_fatality_script"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/high_punch.tres" id="4_hp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_punch.tres" id="5_lp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/high_kick.tres" id="6_hk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_kick.tres" id="7_lk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/uppercut.tres" id="8_uppercut"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/sweep.tres" id="9_sweep"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/jump_kick.tres" id="10_jump_kick"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/fireball.tres" id="11_fireball"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/dash_strike.tres" id="12_dash_strike"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/fatality_overtime.tres" id="13_fatality_overtime"]
+[ext_resource type="Resource" path="res://resources/fighters/coder/overdrive_deploy.tres" id="14_super"]
+
+[resource]
+script = ExtResource("1_fighter_script")
+normal_moves = Array[ExtResource("2_move_script")]([ExtResource("4_hp"), ExtResource("5_lp"), ExtResource("6_hk"), ExtResource("7_lk"), ExtResource("8_uppercut"), ExtResource("9_sweep"), ExtResource("10_jump_kick")])
+special_moves = Array[ExtResource("2_move_script")]([ExtResource("11_fireball"), ExtResource("12_dash_strike")])
+super_moves = Array[ExtResource("2_move_script")]([ExtResource("14_super")])
+fatalities = Array[ExtResource("3_fatality_script")]([ExtResource("13_fatality_overtime")])

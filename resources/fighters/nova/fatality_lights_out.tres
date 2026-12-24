@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FatalityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fatality_data.gd" id="1_fatality"]
+
+[resource]
+script = ExtResource("1_fatality")
+fatality_id = &"lights_out"
+display_name = "LIGHTS OUT!"
+input_hint = "DOWN, DOWN, BACK + HP (Close/Sweep)"
+input_sequence = Array[int]([4, 4, 2, 10])
+buffer_window_frames = 96
+min_distance = 0.0
+max_distance = 170.0
+sequence_duration_frames = 145
+impact_frame = 48
+ignore_block_held = true
+visual_style = &"nova_starry"
+theme_color = Color(1, 0.88, 0.28, 1)

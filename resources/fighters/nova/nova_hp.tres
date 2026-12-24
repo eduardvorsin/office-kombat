@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"high_punch"
+display_name = "Long Straight"
+category = 0
+required_stance = 0
+priority = 10
+trigger_button = 16
+required_relative_dir = 0
+startup_frames = 5
+active_frames = 4
+recovery_frames = 9
+hit_level = 0
+damage = 50
+chip_damage = 0
+hitstun_frames = 18
+blockstun_frames = 8
+hitstop_frames = 5
+block_hitstop_frames = 3
+pushback_x = 145.0
+block_pushback_x = 135.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 3.0
+hitbox_offset = Vector2(36, -74)
+hitbox_size = Vector2(40, 16)

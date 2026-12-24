@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/matrix_blast.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"matrix_strike"
+display_name = "Matrix Strike"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 32
+required_relative_dir = 0
+input_sequence = Array[int]([4, 1, 11])
+buffer_window_frames = 18
+startup_frames = 10
+active_frames = 4
+recovery_frames = 18
+hit_level = 0
+damage = 88
+chip_damage = 9
+hitstun_frames = 18
+blockstun_frames = 12
+hitstop_frames = 6
+block_hitstop_frames = 4
+pushback_x = 185.0
+block_pushback_x = 145.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 4.5
+hitbox_offset = Vector2(30, -70)
+hitbox_size = Vector2(18, 18)
+spawns_projectile = true
+projectile_texture = ExtResource("2_tex")
+projectile_spawn_offset = Vector2(34, -70)
+projectile_speed = 260.0
+projectile_size = Vector2(36, 20)
+projectile_lifetime_frames = 180
+projectile_color = Color(0.15, 0.95, 0.68, 1)
+apply_dash_during_active = false
+active_velocity_x = 0.0
+startup_color = Color(0.15, 0.95, 0.68, 0.65)
+active_color = Color(0.75, 1, 0.9, 0.65)
+recovery_color = Color(0.5, 0.7, 0.7, 0.3)

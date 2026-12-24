@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FighterData" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fighter_data.gd" id="1_fighter_script"]
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="2_move_script"]
+[ext_resource type="Script" path="res://scripts/data/fatality_data.gd" id="3_fatality_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_sheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_portrait.png" id="5_portrait"]
+[ext_resource type="Resource" path="res://resources/fighters/nova/nova_hp.tres" id="6_hp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_punch.tres" id="7_lp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/high_kick.tres" id="8_hk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_kick.tres" id="9_lk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/uppercut.tres" id="10_uppercut"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/sweep.tres" id="11_sweep"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/jump_kick.tres" id="12_jump_kick"]
+[ext_resource type="Resource" path="res://resources/fighters/nova/starry_impact.tres" id="13_starry"]
+[ext_resource type="Resource" path="res://resources/fighters/nova/cyber_cross.tres" id="14_cyber"]
+[ext_resource type="Resource" path="res://resources/fighters/nova/fatality_lights_out.tres" id="15_fatality"]
+[ext_resource type="Resource" path="res://resources/fighters/nova/overdrive_supernova.tres" id="16_super"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_sheet_dmg1.png" id="17_sheet_dmg1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_sheet_dmg2.png" id="18_sheet_dmg2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_portrait_dmg1.png" id="19_portrait_dmg1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/nova/nova_portrait_dmg2.png" id="20_portrait_dmg2"]
+
+[resource]
+script = ExtResource("1_fighter_script")
+fighter_id = &"nova"
+display_name = "YAROSLAV"
+win_quote = "Think before you strike."
+max_hp = 1250
+sprite_sheet = ExtResource("4_sheet")
+portrait = ExtResource("5_portrait")
+sprite_sheet_dmg1 = ExtResource("17_sheet_dmg1")
+sprite_sheet_dmg2 = ExtResource("18_sheet_dmg2")
+portrait_dmg1 = ExtResource("19_portrait_dmg1")
+portrait_dmg2 = ExtResource("20_portrait_dmg2")
+mirror_shift_color = Color(0.92, 0.72, 0.25, 1)
+body_width = 36.0
+standing_height = 92.0
+crouching_height = 58.0
+walk_forward_speed = 160.0
+walk_backward_speed = 126.0
+jump_velocity_y = -605.0
+jump_velocity_x = 190.0
+gravity = 1665.0
+normal_moves = Array[ExtResource("2_move_script")]([ExtResource("6_hp"), ExtResource("7_lp"), ExtResource("8_hk"), ExtResource("9_lk"), ExtResource("10_uppercut"), ExtResource("11_sweep"), ExtResource("12_jump_kick")])
+special_moves = Array[ExtResource("2_move_script")]([ExtResource("13_starry"), ExtResource("14_cyber")])
+super_moves = Array[ExtResource("2_move_script")]([ExtResource("16_super")])
+fatalities = Array[ExtResource("3_fatality_script")]([ExtResource("15_fatality")])
+rival_taunts = Dictionary[StringName, String]({
+&"coder": "Should have thought before you pushed to prod.",
+&"bass": "Loud attack. Quiet defeat.",
+&"phantom": "You hit fast. I hit once. Once was enough.",
+&"tiger": "Lights out, kitty. Back to the alley.",
+&"nova": "Two stars, one sky. Think about it."
+})

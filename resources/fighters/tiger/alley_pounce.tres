@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"alley_pounce"
+display_name = "Alley Pounce"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 128
+required_relative_dir = 0
+input_sequence = Array[int]([2, 1, 13])
+buffer_window_frames = 22
+startup_frames = 7
+active_frames = 13
+recovery_frames = 15
+hit_level = 1
+damage = 104
+chip_damage = 11
+hitstun_frames = 22
+blockstun_frames = 10
+hitstop_frames = 8
+block_hitstop_frames = 5
+pushback_x = 240.0
+block_pushback_x = 180.0
+knockdown = true
+launch_velocity_y = -235.0
+screen_shake = 7.0
+hitbox_offset = Vector2(28, -50)
+hitbox_size = Vector2(42, 44)
+spawns_projectile = false
+apply_dash_during_active = true
+active_velocity_x = 385.0
+startup_color = Color(1, 0.62, 0.18, 0.65)
+active_color = Color(1, 0.82, 0.25, 0.9)
+recovery_color = Color(0.7, 0.7, 0.8, 0.35)

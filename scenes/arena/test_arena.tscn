@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://2vvqgnqumdon"]
+
+[ext_resource type="Script" uid="uid://b5wntkempa60f" path="res://scripts/core/match_controller.gd" id="1_wrrcd"]
+[ext_resource type="PackedScene" uid="uid://bomdug410bq3m" path="res://scenes/fighter/projectile.tscn" id="2_gnkp2"]
+[ext_resource type="PackedScene" uid="uid://dy08jmb1oxb5e" path="res://scenes/fighter/fighter_base.tscn" id="2_kaasr"]
+[ext_resource type="Resource" path="res://resources/fighters/coder/coder_data.tres" id="3_idkn7"]
+[ext_resource type="Script" uid="uid://deq3bn1b5rsfw" path="res://scripts/ui/debug_overlay.gd" id="3_wrrcd"]
+[ext_resource type="Resource" path="res://resources/fighters/bass/bass_data.tres" id="4_326nk"]
+[ext_resource type="Script" uid="uid://divy3cipwg6j" path="res://scripts/core/arena_camera.gd" id="4_kaasr"]
+[ext_resource type="Texture2D" uid="uid://cv5ijplltcj10" path="res://assets/sprites/stages/office_stage.png" id="5_0y1n4"]
+[ext_resource type="PackedScene" uid="uid://c1le4xko2rubu" path="res://scenes/ui/battle_hud.tscn" id="6_gnkp2"]
+[ext_resource type="Script" uid="uid://dv42a7ch4uc67" path="res://scripts/combat/vfx_manager.gd" id="7_7fjxf"]
+[ext_resource type="Script" uid="uid://3hcm6ned51v8" path="res://scripts/combat/audio_manager.gd" id="11_pniw4"]
+[ext_resource type="Script" uid="uid://lkn44cue5ros" path="res://scripts/ui/game_flow_overlay.gd" id="12_326nk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_og1mu"]
+size = Vector2(600, 40)
+
+[node name="TestArena" type="Node2D" unique_id=316855877 node_paths=PackedStringArray("fighter_p1", "fighter_p2", "debug_overlay", "dim_overlay")]
+script = ExtResource("1_wrrcd")
+fighter_p1 = NodePath("FighterP1")
+fighter_p2 = NodePath("FighterP2")
+debug_overlay = NodePath("DebugOverlay")
+projectile_scene = ExtResource("2_gnkp2")
+dim_overlay = NodePath("ArenaDimOverlay")
+p1_fighter_data = ExtResource("3_idkn7")
+p2_fighter_data = ExtResource("4_326nk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=494752939]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_0y1n4")
+centered = false
+
+[node name="Background" type="ColorRect" parent="." unique_id=1675676903]
+visible = false
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.11764706, 0.11764706, 0.18039216, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=249664540]
+collision_mask = 0
+
+[node name="FloorShape" type="CollisionShape2D" parent="Floor" unique_id=141898745]
+position = Vector2(240, 250)
+shape = SubResource("RectangleShape2D_og1mu")
+
+[node name="FloorVisual" type="ColorRect" parent="Floor" unique_id=457242440]
+visible = false
+offset_top = 230.0
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.23137255, 0.24705882, 0.32941177, 1)
+
+[node name="ArenaDimOverlay" type="ColorRect" parent="." unique_id=860015746]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 1, 1, 0)
+
+[node name="FighterP1" parent="." unique_id=641000056 instance=ExtResource("2_kaasr")]
+position = Vector2(140, 230)
+
+[node name="FighterP2" parent="." unique_id=1210829926 instance=ExtResource("2_kaasr")]
+position = Vector2(340, 230)
+
+[node name="VfxManager" type="Node2D" parent="." unique_id=1282079489]
+script = ExtResource("7_7fjxf")
+
+[node name="DebugOverlay" type="CanvasLayer" parent="." unique_id=1882788277]
+script = ExtResource("3_wrrcd")
+
+[node name="DebugLabel" type="Label" parent="DebugOverlay" unique_id=2134132896]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 31.0
+
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1238194257 node_paths=PackedStringArray("fighter_p1", "fighter_p2")]
+script = ExtResource("4_kaasr")
+fighter_p1 = NodePath("../FighterP1")
+fighter_p2 = NodePath("../FighterP2")
+
+[node name="BattleHUD" parent="." unique_id=2038866231 instance=ExtResource("6_gnkp2")]
+
+[node name="AudioManager" type="Node" parent="." unique_id=308869860]
+script = ExtResource("11_pniw4")
+
+[node name="GameFlowOverlay" type="CanvasLayer" parent="." unique_id=104849405]
+script = ExtResource("12_326nk")

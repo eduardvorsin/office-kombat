@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FatalityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fatality_data.gd" id="1_fatality"]
+
+[resource]
+script = ExtResource("1_fatality")
+fatality_id = &"cat_scratch_fever"
+display_name = "CAT SCRATCH FEVER!"
+input_hint = "BACK, BACK, DOWN + LK (Close/Sweep)"
+input_sequence = Array[int]([2, 2, 4, 13])
+buffer_window_frames = 96
+min_distance = 0.0
+max_distance = 165.0
+sequence_duration_frames = 145
+impact_frame = 48
+ignore_block_held = true
+visual_style = &"tiger_cats"
+theme_color = Color(1, 0.72, 0.18, 1)

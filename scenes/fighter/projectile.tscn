@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bomdug410bq3m"]
+
+[ext_resource type="Script" uid="uid://islyytkeokk2" path="res://scripts/combat/projectile.gd" id="1_y8ydn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iw2rq"]
+
+[node name="Projectile" type="Area2D" unique_id=1465322371]
+script = ExtResource("1_y8ydn")
+
+[node name="HitboxShape" type="CollisionShape2D" parent="." unique_id=1413575067]
+shape = SubResource("RectangleShape2D_iw2rq")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=574492591]
+offset_right = 40.0
+offset_bottom = 40.0

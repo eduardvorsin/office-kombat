@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FighterData" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fighter_data.gd" id="1_fighter_script"]
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="2_move_script"]
+[ext_resource type="Script" path="res://scripts/data/fatality_data.gd" id="3_fatality_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_sheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_portrait.png" id="5_portrait"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/high_punch.tres" id="6_hp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_punch.tres" id="7_lp"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/high_kick.tres" id="8_hk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/low_kick.tres" id="9_lk"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/uppercut.tres" id="10_uppercut"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/sweep.tres" id="11_sweep"]
+[ext_resource type="Resource" path="res://resources/fighters/prototype_fighter/moves/jump_kick.tres" id="12_jump_kick"]
+[ext_resource type="Resource" path="res://resources/fighters/tiger/feline_rage.tres" id="13_feline"]
+[ext_resource type="Resource" path="res://resources/fighters/tiger/alley_pounce.tres" id="14_pounce"]
+[ext_resource type="Resource" path="res://resources/fighters/tiger/fatality_cat_scratch.tres" id="15_fatality"]
+[ext_resource type="Resource" path="res://resources/fighters/tiger/overdrive_tiger_blitz.tres" id="16_super"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_sheet_dmg1.png" id="17_sheet_dmg1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_sheet_dmg2.png" id="18_sheet_dmg2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_portrait_dmg1.png" id="19_portrait_dmg1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fighters/tiger/tiger_portrait_dmg2.png" id="20_portrait_dmg2"]
+
+[resource]
+script = ExtResource("1_fighter_script")
+fighter_id = &"tiger"
+display_name = "ASANALI"
+win_quote = "Not an emoboy, just a real man!"
+max_hp = 1200
+sprite_sheet = ExtResource("4_sheet")
+portrait = ExtResource("5_portrait")
+sprite_sheet_dmg1 = ExtResource("17_sheet_dmg1")
+sprite_sheet_dmg2 = ExtResource("18_sheet_dmg2")
+portrait_dmg1 = ExtResource("19_portrait_dmg1")
+portrait_dmg2 = ExtResource("20_portrait_dmg2")
+mirror_shift_color = Color(0.25, 0.68, 1, 1)
+body_width = 33.0
+standing_height = 86.0
+crouching_height = 54.0
+walk_forward_speed = 172.0
+walk_backward_speed = 136.0
+jump_velocity_y = -625.0
+jump_velocity_x = 200.0
+gravity = 1650.0
+normal_moves = Array[ExtResource("2_move_script")]([ExtResource("6_hp"), ExtResource("7_lp"), ExtResource("8_hk"), ExtResource("9_lk"), ExtResource("10_uppercut"), ExtResource("11_sweep"), ExtResource("12_jump_kick")])
+special_moves = Array[ExtResource("2_move_script")]([ExtResource("13_feline"), ExtResource("14_pounce")])
+super_moves = Array[ExtResource("2_move_script")]([ExtResource("16_super")])
+fatalities = Array[ExtResource("3_fatality_script")]([ExtResource("15_fatality")])
+rival_taunts = Dictionary[StringName, String]({
+&"coder": "My cat walked across your keyboard. Pushed to prod!",
+&"bass": "My cats purr louder than your bass, bro.",
+&"phantom": "Nine lives, Stasie. You only brought one.",
+&"nova": "Nice shades. Cats see better in the dark, though.",
+&"tiger": "This alley only has room for one real cat."
+})

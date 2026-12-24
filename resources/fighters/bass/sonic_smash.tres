@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/move_data.gd" id="1_move"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/sonic_blast.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_move")
+move_id = &"sonic_smash"
+display_name = "Sonic Smash"
+category = 3
+required_stance = 3
+priority = 100
+trigger_button = 32
+required_relative_dir = 0
+input_sequence = Array[int]([4, 1, 11])
+buffer_window_frames = 18
+startup_frames = 11
+active_frames = 4
+recovery_frames = 19
+hit_level = 0
+damage = 94
+chip_damage = 10
+hitstun_frames = 20
+blockstun_frames = 13
+hitstop_frames = 7
+block_hitstop_frames = 4
+pushback_x = 200.0
+block_pushback_x = 155.0
+knockdown = false
+launch_velocity_y = 0.0
+screen_shake = 5.5
+hitbox_offset = Vector2(32, -70)
+hitbox_size = Vector2(18, 18)
+spawns_projectile = true
+projectile_texture = ExtResource("2_tex")
+projectile_spawn_offset = Vector2(36, -70)
+projectile_speed = 245.0
+projectile_size = Vector2(38, 22)
+projectile_lifetime_frames = 180
+projectile_color = Color(0.2, 0.75, 1, 1)
+apply_dash_during_active = false
+active_velocity_x = 0.0
+startup_color = Color(0.2, 0.75, 1, 0.65)
+active_color = Color(0.85, 0.96, 1, 0.65)
+recovery_color = Color(0.5, 0.65, 0.8, 0.3)
