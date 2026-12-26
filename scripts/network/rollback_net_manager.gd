@@ -15,13 +15,13 @@ extends RefCounted
 ## 5. Desync Detection: раз в 30 подтвержденных кадров обмениваемся хэшами состояния мира.
 
 const INPUT_RING: int = 256
-const SNAPSHOT_RING: int = 32
-const MAX_PREDICTION_FRAMES: int = 8
+const SNAPSHOT_RING: int = 64
+const MAX_PREDICTION_FRAMES: int = 20
 const MAX_INPUTS_PER_PACKET: int = 64
 const HASH_CHECK_INTERVAL: int = 30
 const STATS_INTERVAL: int = 15
-const TIME_SYNC_THRESHOLD: int = 3
-const TIME_SYNC_COOLDOWN: int = 12
+const TIME_SYNC_THRESHOLD: float = 4.0
+const TIME_SYNC_COOLDOWN: int = 24
 const WAITING_STALL_TICKS: int = 20
 const NO_ROLLBACK: int = 1 << 30
 
@@ -62,7 +62,9 @@ var _desync_frame: int = -1
 var _remote_reported_frame: int = 0
 var _remote_reported_adv: int = 0
 var _local_adv: int = 0
+var _smoothed_diff_adv: float = 0.0
 var _time_sync_cooldown: int = 0
+var _last_ws_sent_frame: int = -1
 
 var _last_rollback_depth: int = 0
 var _max_rollback_depth: int = 0
@@ -113,7 +115,9 @@ func reset_for_match() -> void:
 	_remote_reported_frame = 0
 	_remote_reported_adv = 0
 	_local_adv = 0
+	_smoothed_diff_adv = 0.0
 	_time_sync_cooldown = 0
+	_last_ws_sent_frame = -1
 	_last_rollback_depth = 0
 	_max_rollback_depth = 0
 	_total_rollbacks = 0
@@ -330,17 +334,19 @@ func _update_frame_advantage() -> void:
 	var half_rtt_frames: int = int(round(_transport.get_rtt_ms() * 0.5 / frame_ms))
 	var remote_estimate: int = _remote_reported_frame + half_rtt_frames
 	_local_adv = _frame - remote_estimate
+	_smoothed_diff_adv = lerpf(_smoothed_diff_adv, float(_local_adv - _remote_reported_adv), 0.2)
 
 
 func _needs_time_sync_pause() -> bool:
 	if _time_sync_cooldown > 0:
 		_time_sync_cooldown -= 1
 		return false
-	if _remote_confirmed_frame < 0:
+	if _remote_confirmed_frame < 0 or _frame <= 30:
 		return false
-	# Если мы впереди соперника минимум на ~1.5 кадра — пропускаем 1 кадр (соперник догонит).
-	if _local_adv - _remote_reported_adv >= TIME_SYNC_THRESHOLD:
+	# Если мы стабильно впереди соперника (со сглаживанием TCP-джиттера) — пропускаем 1 кадр.
+	if _smoothed_diff_adv >= TIME_SYNC_THRESHOLD:
 		_time_sync_cooldown = TIME_SYNC_COOLDOWN
+		_smoothed_diff_adv *= 0.5
 		return true
 	return false
 
@@ -350,13 +356,19 @@ func _needs_time_sync_pause() -> bool:
 func _send_local_inputs() -> void:
 	if not _transport.is_peer_connected():
 		return
-	# Шлем ВСЕ еще не подтвержденные соперником кадры — потеря UDP-пакета не страшна (избыточность).
-	var start: int = maxi(_local_acked_frame + 1, 0)
+	var use_stream: bool = _transport.is_reliable_stream()
+	var start: int = (
+		(maxi(_last_ws_sent_frame, 0) if _last_ws_sent_frame >= 0 else 0)
+		if use_stream
+		else maxi(_local_acked_frame + 1, 0)
+	)
 	var count: int = clampi(_latest_local_frame - start + 1, 0, MAX_INPUTS_PER_PACKET)
 	var helds: PackedInt32Array = PackedInt32Array()
 	helds.resize(count)
 	for i: int in range(count):
 		helds[i] = _get_local(start + i)
+	if use_stream:
+		_last_ws_sent_frame = _latest_local_frame
 	_transport.send_inputs(epoch, _remote_confirmed_frame, _frame, _local_adv, start, helds)
 
 

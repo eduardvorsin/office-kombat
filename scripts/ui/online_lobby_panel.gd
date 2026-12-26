@@ -16,7 +16,7 @@ var _stage_index: int = -1
 var _fighter_index: int = 0
 var _use_alt: bool = false
 var _use_ws_relay: bool = true
-var _input_delay: int = 2
+var _input_delay: int = 3
 var _ping_index: int = 0
 var _is_busy: bool = false
 var _remote_opponent_data: FighterData = null
@@ -806,7 +806,7 @@ func _build_network_panel() -> PanelContainer:
 	_delay_caption.clip_text = true
 	delay_row.add_child(_delay_caption)
 	delay_row.add_child(_make_button("-", Vector2(18.0, 18.0), func() -> void: _change_delay(-1), true))
-	_delay_label = _make_label("2f (33ms)", 7, Color(1.0, 0.94, 0.55, 1.0))
+	_delay_label = _make_label("3f (50ms)", 7, Color(1.0, 0.94, 0.55, 1.0))
 	_delay_label.custom_minimum_size = Vector2(48.0, 0.0)
 	_delay_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_delay_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

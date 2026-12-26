@@ -78,6 +78,7 @@ var _ws_join_code: String = ""
 var _ws_connect_started_msec: int = 0
 var _ws_last_keepalive_msec: int = 0
 var _ws_waking_emitted: bool = false
+var _ws_no_delay_applied: bool = false
 var _remote_peer_id: int = 0
 var _connected: bool = false
 var _outbox: Array[DelayedPacket] = []
@@ -176,6 +177,7 @@ func _start_ws(raw_url: String, join_code: String) -> Error:
 	_ws_connect_started_msec = Time.get_ticks_msec()
 	_ws_last_keepalive_msec = _ws_connect_started_msec
 	_ws_waking_emitted = false
+	_ws_no_delay_applied = false
 	return OK
 
 
@@ -233,6 +235,7 @@ func close() -> void:
 	_ws_handshake_sent = false
 	_ws_join_code = ""
 	_ws_waking_emitted = false
+	_ws_no_delay_applied = false
 	_outbox.clear()
 	_input_inbox.clear()
 	_hash_inbox.clear()
@@ -246,6 +249,10 @@ func is_active() -> bool:
 
 func is_peer_connected() -> bool:
 	return _connected
+
+
+func is_reliable_stream() -> bool:
+	return active_mode == TransportMode.WS_RELAY and _ws != null and simulated_ping_ms <= 0
 
 
 func get_rtt_ms() -> float:
@@ -278,6 +285,10 @@ func _poll_ws() -> void:
 				close()
 				call_deferred("_emit_connection_failed", "RELAY SERVER TIMEOUT (CHECK SERVER URL)")
 		WebSocketPeer.STATE_OPEN:
+			if not _ws_no_delay_applied:
+				_ws_no_delay_applied = true
+				if not OS.has_feature("web") and _ws.has_method(&"set_no_delay"):
+					_ws.call(&"set_no_delay", true)
 			if not _ws_handshake_sent:
 				_ws_handshake_sent = true
 				_ws_last_keepalive_msec = now
