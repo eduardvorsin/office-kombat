@@ -191,7 +191,7 @@ static func lang_badge() -> String:
 
 
 static func lang_menu_item() -> String:
-	return tr_pair("LANGUAGE: ENGLISH  ◀ ▶", "ЯЗЫК: РУССКИЙ  ◀ ▶")
+	return tr_pair("LANGUAGE: < ENGLISH >", "ЯЗЫК: < РУССКИЙ >")
 
 
 static func mode_title(mode: GameSession.GameMode) -> String:

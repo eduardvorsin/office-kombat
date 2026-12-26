@@ -169,8 +169,8 @@ func _refresh_texts() -> void:
 		_buttons[i].text = labels[i]
 	if _footer_label != null:
 		_footer_label.text = Loc.tr_pair(
-			"Navigate: W/S, ↑/↓ or D-Pad   •   Confirm: Enter / F / Pad A   •   Keys & gamepads: SETTINGS",
-			"Навигация: W/S, ↑/↓ или крестовина   •   Выбор: Enter / F / A на геймпаде   •   Клавиши и геймпады: НАСТРОЙКИ"
+			"Navigate: W/S, Arrows or D-Pad   •   Confirm: Enter / F / Pad A   •   Keys & gamepads: SETTINGS",
+			"Навигация: W/S, Стрелки или крестовина   •   Выбор: Enter / F / A на геймпаде   •   Клавиши и геймпады: НАСТРОЙКИ"
 		)
 
 

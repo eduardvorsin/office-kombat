@@ -121,7 +121,7 @@ func _populate_winner_ui() -> void:
 		var win_quote_text: String = Loc.fighter_win_quote(winner)
 		_taunt_label.text = "\"%s\"" % taunt_text
 		var taunt_is_signature: bool = (taunt_text == win_quote_text)
-		_quote_label.text = "" if (taunt_is_signature or win_quote_text == "") else "★  \"%s\"" % win_quote_text
+		_quote_label.text = "" if (taunt_is_signature or win_quote_text == "") else "•  \"%s\"" % win_quote_text
 
 	_rematch_button.text = Loc.tr_pair("REMATCH", "РЕВАНШ")
 	_char_select_button.text = (
@@ -131,8 +131,8 @@ func _populate_winner_ui() -> void:
 	)
 	_main_menu_button.text = Loc.tr_pair("MAIN MENU", "ГЛАВНОЕ МЕНЮ")
 	_footer_label.text = Loc.tr_pair(
-		"A / D or ← / →: Select     F / Enter: Confirm",
-		"A / D или ← / →: Выбор     F / Enter: Подтвердить"
+		"A / D or Arrows: Select     F / Enter: Confirm",
+		"A / D или Стрелки: Выбор     F / Enter: Подтвердить"
 	)
 
 

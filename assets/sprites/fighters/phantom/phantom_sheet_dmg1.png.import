@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2pps6b3koxab"
-path="res://.godot/imported/stasie_sheet_dmg1.png-2614adf1b59cc3373eba24dbc10efe94.ctex"
+path="res://.godot/imported/phantom_sheet_dmg1.png-ed135eead2dfc73dac6b72a21287fdad.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/phantom/phantom_sheet_dmg1.png"
-dest_files=["res://.godot/imported/stasie_sheet_dmg1.png-2614adf1b59cc3373eba24dbc10efe94.ctex"]
+dest_files=["res://.godot/imported/phantom_sheet_dmg1.png-ed135eead2dfc73dac6b72a21287fdad.ctex"]
 
 [params]
 

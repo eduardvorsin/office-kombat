@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8npo0tfe685p"
-path="res://.godot/imported/ruslan_portrait_dmg1.png-7f2d4b787b6c67f999cbcb526d36e6f5.ctex"
+path="res://.godot/imported/bass_portrait_dmg1.png-c3f0fe6a412e8cbf73c535096556b0a0.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/bass/bass_portrait_dmg1.png"
-dest_files=["res://.godot/imported/ruslan_portrait_dmg1.png-7f2d4b787b6c67f999cbcb526d36e6f5.ctex"]
+dest_files=["res://.godot/imported/bass_portrait_dmg1.png-c3f0fe6a412e8cbf73c535096556b0a0.ctex"]
 
 [params]
 

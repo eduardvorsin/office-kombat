@@ -123,12 +123,12 @@ static func run_suite(controller: MatchController) -> Dictionary:
 	var elapsed_ms: float = float(Time.get_ticks_usec() - start_usec) / 1000.0
 	if passed:
 		print(
-			"[DeterminismVerifier] PASS ✓ | %d ticks x3 | %d x %df rollbacks | Hash: 0x%08X | %.1f ms" % [
+			"[DeterminismVerifier] PASS [OK] | %d ticks x3 | %d x %df rollbacks | Hash: 0x%08X | %.1f ms" % [
 				TOTAL_TICKS, rollback_count, ROLLBACK_DEPTH, final_hash & 0xFFFFFFFF, elapsed_ms
 			]
 		)
 	else:
-		push_error("[DeterminismVerifier] FAIL ✗ | " + error_msg)
+		push_error("[DeterminismVerifier] FAIL [X] | " + error_msg)
 
 	return {
 		"passed": passed,

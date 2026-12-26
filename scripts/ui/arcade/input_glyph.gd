@@ -8,7 +8,7 @@ extends Control
 ## Всё рисуется кодом в _draw() — не нужны PNG-иконки, и они остаются четкими в любом разрешении окна.
 ## Статические фабрики build_sequence() / build_for_move() собирают из данных MoveData готовую строку иконок.
 
-enum Kind { ARROW, BUTTON, PILL, PLUS, TAG }
+enum Kind { ARROW, BUTTON, PILL, PLUS, TAG, CHEVRON, DPAD }
 
 ## Чьи клавиши подписывать на кнопках: клавиатура P1 / P2 или геймпад (Шаг 11.1) в подписях Xbox / PlayStation.
 enum KeySet { P1, P2, PAD_XBOX, PAD_PS }
@@ -21,6 +21,7 @@ var direction: Vector2i = Vector2i.RIGHT
 var caption: String = ""
 var color: Color = ArcadeStyle.GOLD
 var glyph_size: float = DEFAULT_SIZE
+var ps_button: int = JOY_BUTTON_INVALID
 
 
 func _init() -> void:
@@ -42,6 +43,16 @@ static func make_arrow(dir: Vector2i, p_size: float = DEFAULT_SIZE) -> InputGlyp
 
 static func make_button(token: MoveData.InputToken, key_set: KeySet, p_size: float = DEFAULT_SIZE) -> InputGlyph:
 	var g: InputGlyph = InputGlyph.new()
+	if key_set == KeySet.PAD_PS:
+		var pad_btn: int = token_pad_button(token)
+		if pad_btn == JOY_BUTTON_A or pad_btn == JOY_BUTTON_B or pad_btn == JOY_BUTTON_X or pad_btn == JOY_BUTTON_Y:
+			g.kind = Kind.BUTTON
+			g.ps_button = pad_btn
+			g.caption = ""
+			g.color = button_color(token, key_set)
+			g.glyph_size = p_size
+			g.custom_minimum_size = Vector2(p_size, p_size)
+			return g
 	g.caption = key_caption(token, key_set)
 	g.color = button_color(token, key_set)
 	g.glyph_size = p_size
@@ -52,6 +63,41 @@ static func make_button(token: MoveData.InputToken, key_set: KeySet, p_size: flo
 		g.kind = Kind.BUTTON
 		g.custom_minimum_size = Vector2(p_size, p_size)
 	return g
+
+
+static func make_ps_button(button: int, p_size: float = DEFAULT_SIZE) -> InputGlyph:
+	var g: InputGlyph = InputGlyph.new()
+	g.kind = Kind.BUTTON
+	g.ps_button = button
+	g.color = ArcadeStyle.pad_button_color(button, true)
+	g.glyph_size = p_size
+	g.custom_minimum_size = Vector2(p_size, p_size)
+	return g
+
+
+static func make_chevron(dir_x: int, p_size: float = 9.0, p_color: Color = ArcadeStyle.GOLD) -> InputGlyph:
+	var g: InputGlyph = InputGlyph.new()
+	g.kind = Kind.CHEVRON
+	g.direction = Vector2i(1 if dir_x >= 0 else -1, 0)
+	g.color = p_color
+	g.glyph_size = p_size
+	g.custom_minimum_size = Vector2(p_size, p_size)
+	return g
+
+
+static func make_dpad(p_size: float = DEFAULT_SIZE) -> InputGlyph:
+	var g: InputGlyph = InputGlyph.new()
+	g.kind = Kind.DPAD
+	g.glyph_size = p_size
+	g.custom_minimum_size = Vector2(p_size, p_size)
+	return g
+
+
+func set_glyph_color(new_color: Color) -> void:
+	if color == new_color:
+		return
+	color = new_color
+	queue_redraw()
 
 
 static func make_plus(p_size: float = DEFAULT_SIZE) -> InputGlyph:
@@ -232,18 +278,18 @@ static func token_pad_button(tok: MoveData.InputToken) -> int:
 			return JOY_BUTTON_INVALID
 
 
-## Подпись кнопки геймпада. Godot называет кнопки по позиции на ромбе (A — нижняя),
-## а на DualSense на тех же местах нарисованы ✕ ○ □ △.
+## Подпись кнопки геймпада (без редких Unicode-символов, которые отсутствуют в Web-шрифте).
+## Для круглой кнопки DualSense векторные фигуры рисует _draw_ps_symbol().
 static func pad_caption(button: int, playstation: bool) -> String:
 	match button:
 		JOY_BUTTON_A:
-			return "✕" if playstation else "A"
+			return "X" if playstation else "A"
 		JOY_BUTTON_B:
-			return "○" if playstation else "B"
+			return "O" if playstation else "B"
 		JOY_BUTTON_X:
-			return "□" if playstation else "X"
+			return "SQ" if playstation else "X"
 		JOY_BUTTON_Y:
-			return "△" if playstation else "Y"
+			return "TR" if playstation else "Y"
 		JOY_BUTTON_LEFT_SHOULDER:
 			return "L1" if playstation else "LB"
 		JOY_BUTTON_RIGHT_SHOULDER:
@@ -299,6 +345,10 @@ func _draw() -> void:
 			_draw_plus()
 		Kind.TAG:
 			_draw_tag()
+		Kind.CHEVRON:
+			_draw_chevron()
+		Kind.DPAD:
+			_draw_dpad()
 
 
 func _draw_arrow() -> void:
@@ -337,7 +387,67 @@ func _draw_round_button() -> void:
 	draw_circle(c, r - 0.6, color.darkened(0.4))
 	draw_circle(c - Vector2(0.0, r * 0.1), r * 0.78, color)
 	draw_circle(c + Vector2(-r * 0.3, -r * 0.38), r * 0.22, Color(1.0, 1.0, 1.0, 0.5))
-	_draw_caption(c, glyph_size * 0.62, ArcadeStyle.readable_text_on(color))
+	if ps_button != JOY_BUTTON_INVALID:
+		_draw_ps_symbol(c, r * 0.44, ArcadeStyle.readable_text_on(color))
+	else:
+		_draw_caption(c, glyph_size * 0.62, ArcadeStyle.readable_text_on(color))
+
+
+func _draw_ps_symbol(c: Vector2, rad: float, sym_col: Color) -> void:
+	var stroke: float = maxf(rad * 0.45, 1.2)
+	match ps_button:
+		JOY_BUTTON_A:
+			draw_line(c + Vector2(-rad, -rad), c + Vector2(rad, rad), sym_col, stroke)
+			draw_line(c + Vector2(-rad, rad), c + Vector2(rad, -rad), sym_col, stroke)
+		JOY_BUTTON_B:
+			draw_arc(c, rad, 0.0, TAU, 16, sym_col, stroke, true)
+		JOY_BUTTON_X:
+			draw_rect(Rect2(c - Vector2(rad, rad), Vector2(rad * 2.0, rad * 2.0)), sym_col, false, stroke)
+		JOY_BUTTON_Y:
+			var pts: PackedVector2Array = PackedVector2Array([
+				c + Vector2(0.0, -rad),
+				c + Vector2(rad, rad * 0.85),
+				c + Vector2(-rad, rad * 0.85),
+				c + Vector2(0.0, -rad),
+			])
+			draw_polyline(pts, sym_col, stroke, true)
+
+
+func _draw_chevron() -> void:
+	var c: Vector2 = size * 0.5
+	var s: float = minf(glyph_size, minf(size.x, size.y))
+	var base: PackedVector2Array = PackedVector2Array([
+		Vector2(0.38, 0.0),
+		Vector2(-0.30, -0.40),
+		Vector2(-0.30, 0.40),
+	])
+	var angle: float = 0.0 if direction.x >= 0 else PI
+	var pts: PackedVector2Array = PackedVector2Array()
+	for p: Vector2 in base:
+		pts.append(c + (p * s).rotated(angle))
+	var outline: PackedVector2Array = ArcadeStyle.inflate(pts, 0.7)
+	if outline.size() >= 3:
+		draw_colored_polygon(outline, ArcadeStyle.INK)
+	if pts.size() >= 3:
+		draw_colored_polygon(pts, color)
+
+
+func _draw_dpad() -> void:
+	var s: float = minf(glyph_size, minf(size.x, size.y))
+	var c: Vector2 = size * 0.5
+	var box_rect: Rect2 = Rect2(c - Vector2(s, s) * 0.5, Vector2(s, s))
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = ArcadeStyle.NAVY_PANEL
+	sb.border_color = ArcadeStyle.PAD_SHOULDER.lightened(0.35)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(2)
+	draw_style_box(sb, box_rect)
+	var arm: float = s * 0.30
+	var thick: float = maxf(s * 0.22, 2.0)
+	draw_rect(Rect2(c.x - arm - 0.5, c.y - thick * 0.5 - 0.5, arm * 2.0 + 1.0, thick + 1.0), ArcadeStyle.INK, true)
+	draw_rect(Rect2(c.x - thick * 0.5 - 0.5, c.y - arm - 0.5, thick + 1.0, arm * 2.0 + 1.0), ArcadeStyle.INK, true)
+	draw_rect(Rect2(c.x - arm, c.y - thick * 0.5, arm * 2.0, thick), ArcadeStyle.TEXT_MAIN, true)
+	draw_rect(Rect2(c.x - thick * 0.5, c.y - arm, thick, arm * 2.0), ArcadeStyle.TEXT_MAIN, true)
 
 
 func _draw_pill() -> void:

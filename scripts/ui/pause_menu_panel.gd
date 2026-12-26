@@ -225,7 +225,7 @@ func _populate_fighter_card(is_left: bool, tag: String, data: FighterData, key_s
 		_add_section(rows, Loc.tr_pair("OVERDRIVE  •  100% METER", "ОВЕРДРАЙВ  •  100% ШКАЛЫ"))
 		for move: MoveData in data.super_moves:
 			if move != null:
-				_add_move_row(rows, "★ " + Loc.move_name(move), InputGlyph.build_for_move(move, key_set, 1, GLYPH_SIZE), move, ArcadeStyle.GOLD)
+				_add_move_row(rows, ">> " + Loc.move_name(move), InputGlyph.build_for_move(move, key_set, 1, GLYPH_SIZE), move, ArcadeStyle.GOLD)
 
 	if not data.fatalities.is_empty():
 		_add_section(rows, Loc.tr_pair("FATALITY  •  FINISH HIM!", "ФАТАЛИТИ  •  ДОБИВАНИЕ"))
@@ -238,7 +238,7 @@ func _populate_fighter_card(is_left: bool, tag: String, data: FighterData, key_s
 			)
 			_add_row(
 				rows,
-				"☠ " + Loc.fatality_name(fat),
+				">> " + Loc.fatality_name(fat),
 				Color(1.0, 0.45, 0.42, 1.0),
 				InputGlyph.build_sequence(fat.input_sequence, key_set, 1, GLYPH_SIZE),
 				range_chip,
@@ -423,8 +423,8 @@ func _refresh_action_buttons() -> void:
 			ArcadeStyle.style_button(_standalone_btns[i], false, btn_fs, 0.28)
 	if _legend_label != null:
 		_legend_label.text = Loc.tr_pair(
-			"→ = TOWARD OPPONENT     KD = KNOCKDOWN     HIGH: duck it   •   LOW: block crouching   •   OVERHEAD: block standing",
-			"→ = К СОПЕРНИКУ   •   НОК = НОКДАУН   •   ВЕРХ: пригнуться   •   НИЗ: блок сидя   •   СВЕРХУ: блок стоя"
+			"> = TOWARD OPPONENT     KD = KNOCKDOWN     HIGH: duck it   •   LOW: block crouching   •   OVERHEAD: block standing",
+			"> = К СОПЕРНИКУ   •   НОК = НОКДАУН   •   ВЕРХ: пригнуться   •   НИЗ: блок сидя   •   СВЕРХУ: блок стоя"
 		)
 
 

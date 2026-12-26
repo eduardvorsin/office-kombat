@@ -414,10 +414,10 @@ func _emit_stats() -> void:
 	var sync_text: String = (
 		"DESYNC @%d" % _desync_frame
 		if _desynced
-		else "SYNC ✓ %d" % _hash_checks_passed
+		else "SYNC OK %d" % _hash_checks_passed
 	)
-	var wait_text: String = "  •  WAITING FOR OPPONENT..." if _stall_streak > WAITING_STALL_TICKS else ""
-	var line: String = "YOU: P%d  •  PING %d ms  •  DELAY %df  •  ROLLBACK %df (MAX %d)  •  ADV %+d  •  %s%s" % [
+	var wait_text: String = "  •  WAITING..." if _stall_streak > WAITING_STALL_TICKS else ""
+	var line: String = "P%d  •  PING %d ms  •  DELAY %df  •  RB %df (MAX %d)  •  ADV %+d  •  %s%s" % [
 		local_player_id,
 		int(round(_transport.get_rtt_ms())),
 		input_delay,

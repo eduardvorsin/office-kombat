@@ -607,12 +607,12 @@ func _refresh_all() -> void:
 		elif is_p1:
 			st.border_color = Color(0.28, 0.75, 1.0, 1.0)
 			st.set_border_width_all(2)
-			_portrait_tag_labels[i].text = "P1 ✓" if _p1_locked else "P1"
+			_portrait_tag_labels[i].text = "P1 OK" if _p1_locked else "P1"
 			_portrait_tag_labels[i].add_theme_color_override(&"font_color", Color(0.45, 0.86, 1.0, 1.0))
 		elif is_p2:
 			st.border_color = Color(1.0, 0.32, 0.46, 1.0)
 			st.set_border_width_all(2)
-			_portrait_tag_labels[i].text = (p2_short_tag + " ✓") if _p2_locked else p2_short_tag
+			_portrait_tag_labels[i].text = (p2_short_tag + " OK") if _p2_locked else p2_short_tag
 			_portrait_tag_labels[i].add_theme_color_override(&"font_color", Color(1.0, 0.52, 0.62, 1.0))
 		else:
 			st.border_color = Color(0.26, 0.32, 0.46, 0.8)
@@ -667,8 +667,8 @@ func _refresh_footer_text() -> void:
 			)
 		_:
 			_footer_label.text = Loc.tr_pair(
-				"P1: A/D Move, F/Enter Lock, Space Color  |  P2: ←/→ Move, Num4 Lock, Num0 Color  |  Mouse Click Portrait",
-				"P1: A/D Выбор, F/Enter Подтв., Space Цвет  |  P2: ←/→ Выбор, Num4 Подтв., Num0 Цвет  |  Клик по портрету"
+				"P1: A/D Move, F/Enter Lock, Space Color  |  P2: Arrows Move, Num4 Lock, Num0 Color  |  Mouse Click Portrait",
+				"P1: A/D Выбор, F/Enter Подтв., Space Цвет  |  P2: Стрелки Выбор, Num4 Подтв., Num0 Цвет  |  Клик по портрету"
 			)
 
 
@@ -703,7 +703,7 @@ func _update_preview_slot(slot: int, data: FighterData, use_alt: bool, locked: b
 
 	for idx: int in range(2):
 		if idx < data.special_moves.size() and data.special_moves[idx] != null:
-			move_labels[idx].text = "★ " + Loc.move_name(data.special_moves[idx])
+			move_labels[idx].text = "• " + Loc.move_name(data.special_moves[idx])
 		else:
 			move_labels[idx].text = ""
 
@@ -712,14 +712,14 @@ func _update_preview_slot(slot: int, data: FighterData, use_alt: bool, locked: b
 		if not data.fatalities.is_empty() and data.fatalities[0] != null
 		else "-"
 	)
-	move_labels[2].text = "☠ " + fat_name
+	move_labels[2].text = ">> " + fat_name
 
 	color_btn.text = (
 		Loc.tr_pair("PALETTE: ALT (2P)", "ЦВЕТ: АЛЬТ (2P)")
 		if use_alt
 		else Loc.tr_pair("PALETTE: ORIGINAL", "ЦВЕТ: ОРИГИНАЛ")
 	)
-	lock_lbl.text = Loc.tr_pair("READY ✓", "ГОТОВ ✓") if locked else Loc.tr_pair("SELECTING...", "ВЫБОР...")
+	lock_lbl.text = Loc.tr_pair("READY!", "ГОТОВ!") if locked else Loc.tr_pair("SELECTING...", "ВЫБОР...")
 	lock_lbl.add_theme_color_override(
 		&"font_color",
 		Color(0.35, 0.95, 0.5, 1.0) if locked else Color(0.95, 0.85, 0.35, 0.9)

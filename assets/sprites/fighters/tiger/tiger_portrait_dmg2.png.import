@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://decy7yie0l0qv"
-path="res://.godot/imported/assanal_portrait_dmg2.png-8205129887e261868a018a8badd5ca21.ctex"
+path="res://.godot/imported/tiger_portrait_dmg2.png-c57437e319af096881364205851fd68f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/tiger/tiger_portrait_dmg2.png"
-dest_files=["res://.godot/imported/assanal_portrait_dmg2.png-8205129887e261868a018a8badd5ca21.ctex"]
+dest_files=["res://.godot/imported/tiger_portrait_dmg2.png-c57437e319af096881364205851fd68f.ctex"]
 
 [params]
 

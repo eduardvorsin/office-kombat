@@ -182,12 +182,53 @@ export function createRelayServer(options = {}) {
 					const stat = fs.statSync(fullPath);
 					if (stat.isFile()) {
 						const ext = path.extname(fullPath).toLowerCase();
-						const headers = {
-							"Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-							"Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
-						};
 						const acceptEnc = String(req.headers["accept-encoding"] || "");
 						const useGzip = COMPRESSIBLE_EXTS.has(ext) && /\bgzip\b/i.test(acceptEnc);
+						if (ext === ".html") {
+							let html = fs.readFileSync(fullPath, "utf8");
+							const pckPath = path.join(webDir, "index.pck");
+							const verStat = fs.existsSync(pckPath) ? fs.statSync(pckPath) : stat;
+							const ver = Math.trunc(verStat.mtimeMs).toString(36);
+							const bustScript =
+								`<script>(function(){var v="${ver}",f=window.fetch;if(f){window.fetch=function(u,o){` +
+								`if(typeof u==="string"&&/^index\\.(pck|wasm)(\\?|$)/.test(u)&&u.indexOf("v=")<0){` +
+								`u+=(u.indexOf("?")<0?"?":"&")+"v="+v;}return f.call(this,u,o);};}})();</script>\n\t\t` +
+								`<script src="index.js?v=${ver}"></script>`;
+							html = html.replace('<script src="index.js"></script>', bustScript);
+							const rawBuf = Buffer.from(html, "utf8");
+							const htmlHeaders = {
+								"Content-Type": MIME_TYPES[ext] || "text/html; charset=utf-8",
+								"Cache-Control": "no-store, no-cache, must-revalidate",
+							};
+							if (useGzip) {
+								const gzBuf = zlib.gzipSync(rawBuf, { level: zlib.constants.Z_BEST_SPEED });
+								htmlHeaders["Content-Encoding"] = "gzip";
+								htmlHeaders["Vary"] = "Accept-Encoding";
+								htmlHeaders["Content-Length"] = gzBuf.length;
+								res.writeHead(200, htmlHeaders);
+								res.end(isHead ? undefined : gzBuf);
+							} else {
+								htmlHeaders["Content-Length"] = rawBuf.length;
+								res.writeHead(200, htmlHeaders);
+								res.end(isHead ? undefined : rawBuf);
+							}
+							return;
+						}
+
+						const etag = `W/"${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
+						if (req.headers["if-none-match"] === etag) {
+							res.writeHead(304, {
+								"Cache-Control": "no-cache",
+								"ETag": etag,
+							});
+							res.end();
+							return;
+						}
+						const headers = {
+							"Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+							"Cache-Control": "no-cache",
+							"ETag": etag,
+						};
 						if (useGzip) {
 							headers["Content-Encoding"] = "gzip";
 							headers["Vary"] = "Accept-Encoding";

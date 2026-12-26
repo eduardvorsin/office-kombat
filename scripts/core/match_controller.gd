@@ -1170,7 +1170,7 @@ func _emit_finish_him_status() -> void:
 	var range_text: String = Loc.tr_pair("NO FATALITY", "НЕТ ФАТАЛИТИ")
 	if fat != null:
 		if in_range:
-			range_text = Loc.tr_pair("IN RANGE ✓  —  ENTER FATALITY!", "ДИСТАНЦИЯ ✓  —  ВВЕДИТЕ ФАТАЛИТИ!")
+			range_text = Loc.tr_pair("IN RANGE [OK]  —  ENTER FATALITY!", "В ЗОНЕ [OK]  —  ВВОДИТЕ ФАТАЛИТИ!")
 		elif dist > fat.max_distance:
 			range_text = Loc.tr_pair("STEP CLOSER  >>>  (%d px)", "ПОДОЙДИТЕ БЛИЖЕ  >>>  (%d пкс)") % int(round(dist - fat.max_distance))
 		else:
@@ -1520,8 +1520,8 @@ func run_determinism_test() -> void:
 	if passed:
 		CombatEvents.ui_sfx_requested.emit(&"ui_confirm")
 		var msg: String = Loc.tr_pair(
-			"ROLLBACK TEST PASS ✓  •  %dt  •  %d RB  •  0x%08X  (%.1f ms)",
-			"РОЛЛБЕК-ТЕСТ ОК ✓  •  %dт  •  %d откатов  •  0x%08X  (%.1f мс)"
+			"ROLLBACK TEST PASS [OK]  •  %dt  •  %d RB  •  0x%08X  (%.1f ms)",
+			"РОЛЛБЕК-ТЕСТ [OK]  •  %dт  •  %d откатов  •  0x%08X  (%.1f мс)"
 		) % [
 			int(report["ticks"]),
 			int(report["rollbacks"]),
@@ -1532,5 +1532,5 @@ func run_determinism_test() -> void:
 	else:
 		CombatEvents.ui_sfx_requested.emit(&"ui_back")
 		CombatEvents.status_toast_requested.emit(
-			Loc.tr_pair("ROLLBACK TEST FAIL ✗  •  ", "ОШИБКА РОЛЛБЕК-ТЕСТА ✗  •  ") + String(report["error"]), ""
+			Loc.tr_pair("ROLLBACK TEST FAIL [X]  •  ", "ОШИБКА РОЛЛБЕК-ТЕСТА [X]  •  ") + String(report["error"]), ""
 		)

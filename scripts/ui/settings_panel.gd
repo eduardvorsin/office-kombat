@@ -28,7 +28,7 @@ var _options_title: Label
 var _row_panels: Array[PanelContainer] = []
 var _row_names: Array[Label] = []
 var _row_values: Array[Label] = []
-var _row_arrows: Array[Label] = []  # по две стрелки (◀, ▶) на строку; у RESET / BACK — null
+var _row_arrows: Array[InputGlyph] = []  # по два векторных шеврона (<, >) на строку; у RESET / BACK — null
 var _music_bar: ArcadeStepBar
 var _sfx_bar: ArcadeStepBar
 var _pads_info_label: Label
@@ -194,8 +194,8 @@ func _refresh_texts() -> void:
 	for i: int in range(_row_names.size()):
 		_row_names[i].text = names[i]
 	_footer_label.text = Loc.tr_pair(
-		"W/S ↑/↓ ✛: Choose   •   A/D ←/→: Change   •   Esc / B: Back   •   Saved automatically",
-		"W/S ↑/↓ ✛: Пункт   •   A/D ←/→: Значение   •   Esc / B: Назад   •   Сохраняется само"
+		"W/S or D-Pad: Choose   •   A/D or Arrows: Change   •   Esc / B: Back   •   Saved automatically",
+		"W/S или крестовина: Пункт   •   A/D или Стрелки: Значение   •   Esc / B: Назад   •   Сохраняется само"
 	)
 
 
@@ -213,7 +213,7 @@ func _refresh_values() -> void:
 			value_lbl.text = Loc.tr_pair("KEYBOARD ONLY", "ТОЛЬКО КЛАВИАТУРА")
 			value_lbl.add_theme_color_override(&"font_color", ArcadeStyle.TEXT_DIM)
 		elif GamepadBindings.device_for_slot(slot) >= 0:
-			value_lbl.text = "PAD %d  ✓" % (slot + 1)
+			value_lbl.text = "PAD %d  [OK]" % (slot + 1)
 			value_lbl.add_theme_color_override(&"font_color", ArcadeStyle.PAD_XBOX_A)
 		else:
 			value_lbl.text = "PAD %d  %s" % [slot + 1, Loc.tr_pair("(NOT FOUND)", "(НЕТ)")]
@@ -236,9 +236,9 @@ func _refresh_selection() -> void:
 		_row_panels[i].add_theme_stylebox_override(&"panel", box)
 		_row_names[i].add_theme_color_override(&"font_color", ArcadeStyle.GOLD_LIGHT if selected else ArcadeStyle.TEXT_MAIN)
 		for k: int in range(2):
-			var arrow: Label = _row_arrows[i * 2 + k]
+			var arrow: InputGlyph = _row_arrows[i * 2 + k]
 			if arrow != null:
-				arrow.add_theme_color_override(&"font_color", ArcadeStyle.GOLD if selected else Color(ArcadeStyle.METAL_MID, 0.6))
+				arrow.set_glyph_color(ArcadeStyle.GOLD if selected else Color(ArcadeStyle.METAL_MID, 0.6))
 	_music_bar.highlighted = (_selected == Row.MUSIC)
 	_sfx_bar.highlighted = (_selected == Row.SFX)
 
@@ -274,7 +274,7 @@ func _pads_info_text() -> String:
 			if GameSettings.get_pad_slot(player_id) == slot:
 				owners.append("P%d" % player_id)
 		var owner_text: String = " / ".join(owners) if not owners.is_empty() else Loc.tr_pair("menus only", "только меню")
-		lines.append("PAD %d:  %s  →  %s" % [slot + 1, pad_name.to_upper(), owner_text])
+		lines.append("PAD %d:  %s  ->  %s" % [slot + 1, pad_name.to_upper(), owner_text])
 	return "\n".join(lines)
 
 
@@ -297,7 +297,7 @@ func _rebuild_controls_card() -> void:
 	_controls_grid.add_child(_head_cell(Loc.tr_pair("P2 KEYS", "КЛАВ. P2"), ArcadeStyle.P2_ACCENT.lightened(0.2)))
 	_controls_grid.add_child(_head_cell("PAD (PS)" if ps else "PAD (XBOX)", ArcadeStyle.GOLD))
 
-	_add_control_row(Loc.tr_pair("MOVE", "ДВИЖЕНИЕ"), "WASD", "←↑↓→", [_chip("✛", ArcadeStyle.PAD_SHOULDER), _chip(Loc.tr_pair("STICK", "СТИК"), ArcadeStyle.PAD_SHOULDER)])
+	_add_control_row(Loc.tr_pair("MOVE", "ДВИЖЕНИЕ"), "WASD", "P2_ARROWS", [InputGlyph.make_dpad(11.0), _chip(Loc.tr_pair("STICK", "СТИК"), ArcadeStyle.PAD_SHOULDER)])
 	_add_control_row(Loc.tr_pair("HIGH PUNCH", "РУКА ВЕРХ"), "F", "Num 4", [_pad_chip(GamepadBindings.BUTTONS["hp"], ps)])
 	_add_control_row(Loc.tr_pair("LOW PUNCH", "РУКА НИЗ"), "G", "Num 5", [_pad_chip(GamepadBindings.BUTTONS["lp"], ps)])
 	_add_control_row(Loc.tr_pair("HIGH KICK", "НОГА ВЕРХ"), "R", "Num 7", [_pad_chip(GamepadBindings.BUTTONS["hk"], ps)])
@@ -342,6 +342,11 @@ func _head_cell(text: String, color: Color) -> Label:
 func _key_cell(text: String) -> HBoxContainer:
 	var cell: HBoxContainer = HBoxContainer.new()
 	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if text == "P2_ARROWS":
+		cell.add_theme_constant_override(&"separation", 1)
+		for dir: Vector2i in [Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN, Vector2i.RIGHT]:
+			cell.add_child(InputGlyph.make_arrow(dir, 9.5))
+		return cell
 	cell.add_child(_chip(text, ArcadeStyle.NAVY_LIGHT))
 	return cell
 
@@ -351,6 +356,8 @@ func _chip(text: String, color: Color) -> Control:
 
 
 func _pad_chip(button: int, ps: bool) -> Control:
+	if ps and (button == JOY_BUTTON_A or button == JOY_BUTTON_B or button == JOY_BUTTON_X or button == JOY_BUTTON_Y):
+		return InputGlyph.make_ps_button(button, 11.0)
 	return _chip(InputGlyph.pad_caption(button, ps), ArcadeStyle.pad_button_color(button, ps))
 
 
@@ -451,7 +458,7 @@ func _build_row(row: int, parent: VBoxContainer) -> void:
 		return
 
 	name_lbl.custom_minimum_size = Vector2(NAME_WIDTH, 0.0)
-	var left_arrow: Label = _make_arrow("◀", row, -1)
+	var left_arrow: InputGlyph = _make_arrow(row, -1)
 	hbox.add_child(left_arrow)
 
 	var value_box: HBoxContainer = HBoxContainer.new()
@@ -486,16 +493,15 @@ func _build_row(row: int, parent: VBoxContainer) -> void:
 	value_box.add_child(value_lbl)
 	_row_values.append(value_lbl)
 
-	var right_arrow: Label = _make_arrow("▶", row, 1)
+	var right_arrow: InputGlyph = _make_arrow(row, 1)
 	hbox.add_child(right_arrow)
 	_row_arrows.append_array([left_arrow, right_arrow])
 
 
-func _make_arrow(glyph: String, row: int, step: int) -> Label:
-	var arrow: Label = ArcadeStyle.make_label(glyph, 7, ArcadeStyle.GOLD, 1)
-	arrow.custom_minimum_size = Vector2(10.0, 0.0)
-	arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+func _make_arrow(row: int, step: int) -> InputGlyph:
+	var arrow: InputGlyph = InputGlyph.make_chevron(step, 9.0, ArcadeStyle.GOLD)
+	arrow.custom_minimum_size = Vector2(10.0, 12.0)
+	arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	arrow.mouse_filter = Control.MOUSE_FILTER_STOP
 	arrow.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	arrow.gui_input.connect(_on_arrow_gui_input.bind(row, step))

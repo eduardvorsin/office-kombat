@@ -235,6 +235,25 @@ static func style_line_edit(edit: LineEdit, font_size: int = 8) -> void:
 	if font != null:
 		edit.add_theme_font_override(&"font", font)
 	edit.add_theme_font_size_override(&"font_size", font_size)
+	edit.add_theme_constant_override(&"minimum_character_width", 4)
+	edit.add_theme_color_override(&"font_color", TEXT_MAIN)
+	edit.add_theme_color_override(&"font_uneditable_color", TEXT_DIM)
+	edit.add_theme_color_override(&"font_placeholder_color", Color(TEXT_DIM, 0.55))
+	edit.add_theme_color_override(&"caret_color", GOLD)
+	for pair: Array in [
+		[&"normal", Color(INK, 0.85), Color(METAL_MID, 0.65)],
+		[&"focus", Color(NAVY_DEEP, 0.96), GOLD],
+		[&"read_only", Color(INK, 0.45), Color(METAL_DARK, 0.6)],
+	]:
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.bg_color = pair[1]
+		sb.border_color = pair[2]
+		sb.set_border_width_all(1)
+		sb.content_margin_left = 5.0
+		sb.content_margin_right = 5.0
+		sb.content_margin_top = 1.0
+		sb.content_margin_bottom = 1.0
+		edit.add_theme_stylebox_override(pair[0], sb)
 
 
 ## Маленькая цветная плашка с текстом («1P», «CPU», «HIGH», «KD»).

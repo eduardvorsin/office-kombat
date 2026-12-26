@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn0mmvei5482n"
-path="res://.godot/imported/yar_portrait.png-abefa78d2baa953094269062d6450416.ctex"
+path="res://.godot/imported/nova_portrait.png-33779ef0aad46372dfeb9f24a42a1b4e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/nova/nova_portrait.png"
-dest_files=["res://.godot/imported/yar_portrait.png-abefa78d2baa953094269062d6450416.ctex"]
+dest_files=["res://.godot/imported/nova_portrait.png-33779ef0aad46372dfeb9f24a42a1b4e.ctex"]
 
 [params]
 

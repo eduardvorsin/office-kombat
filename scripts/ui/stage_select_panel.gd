@@ -116,8 +116,8 @@ func _refresh_static_texts() -> void:
 		_back_btn.text = Loc.tr_pair("< BACK", "< НАЗАД")
 	if _footer_label != null:
 		_footer_label.text = Loc.tr_pair(
-			"A / D or ← / →: Select     F / Enter / Click: Confirm     Esc: Back to Fighters",
-			"A / D или ← / →: Выбор     F / Enter / Клик: Подтвердить     Esc: К бойцам"
+			"A / D or Arrows: Select     F / Enter / Click: Confirm     Esc: Back to Fighters",
+			"A / D или Стрелки: Выбор     F / Enter / Клик: Подтвердить     Esc: К бойцам"
 		)
 
 

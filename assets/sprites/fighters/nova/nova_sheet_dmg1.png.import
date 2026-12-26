@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbhbi5pdjwcsh"
-path="res://.godot/imported/yar_sheet_dmg1.png-c65ff0ba8211871f5a778af14dc3477b.ctex"
+path="res://.godot/imported/nova_sheet_dmg1.png-9268dd2aa3cf966ebdca0131a9841714.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/nova/nova_sheet_dmg1.png"
-dest_files=["res://.godot/imported/yar_sheet_dmg1.png-c65ff0ba8211871f5a778af14dc3477b.ctex"]
+dest_files=["res://.godot/imported/nova_sheet_dmg1.png-9268dd2aa3cf966ebdca0131a9841714.ctex"]
 
 [params]
 

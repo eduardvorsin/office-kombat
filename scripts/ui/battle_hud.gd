@@ -851,11 +851,13 @@ func _build_hint_and_net_stats() -> void:
 
 	_net_stats_label = ArcadeStyle.make_label("", 6, Color(0.48, 0.94, 0.72, 0.95), 2)
 	_net_stats_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_net_stats_label.offset_left = 0.0
-	_net_stats_label.offset_right = 0.0
-	_net_stats_label.offset_top = 33.0
-	_net_stats_label.offset_bottom = 42.0
+	_net_stats_label.offset_left = 46.0
+	_net_stats_label.offset_right = -46.0
+	_net_stats_label.offset_top = 34.0
+	_net_stats_label.offset_bottom = 43.0
 	_net_stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_net_stats_label.clip_text = true
+	_net_stats_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_net_stats_label.visible = false
 	_root.add_child(_net_stats_label)
 

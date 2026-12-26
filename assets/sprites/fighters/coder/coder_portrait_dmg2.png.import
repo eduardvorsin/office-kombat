@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmegvybmrkjk7"
-path="res://.godot/imported/eduard_portrait_dmg2.png-3d286939e3bc36a0bd45ad0787a4dd6e.ctex"
+path="res://.godot/imported/coder_portrait_dmg2.png-a79f1e11d0f53375c2a6af12e06913d3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/coder/coder_portrait_dmg2.png"
-dest_files=["res://.godot/imported/eduard_portrait_dmg2.png-3d286939e3bc36a0bd45ad0787a4dd6e.ctex"]
+dest_files=["res://.godot/imported/coder_portrait_dmg2.png-a79f1e11d0f53375c2a6af12e06913d3.ctex"]
 
 [params]
 

@@ -522,8 +522,8 @@ func _refresh_static_texts() -> void:
 	if _subtitle_label != null:
 		_subtitle_label.text = (
 			Loc.tr_pair(
-				"Web ↔ PC Cross-Play  •  WebSocket Room Relay + Rollback",
-				"Кроссплей Браузер ↔ ПК  •  Коды комнат + Rollback"
+				"Web / PC Cross-Play  •  WebSocket Room Relay + Rollback",
+				"Кроссплей Браузер и ПК  •  Коды комнат + Rollback"
 			)
 			if _use_ws_relay
 			else Loc.tr_pair(
@@ -555,7 +555,7 @@ func _refresh_static_texts() -> void:
 		_stage_caption.text = Loc.tr_pair("STAGE", "АРЕНА")
 	if _net_hint_label != null:
 		_net_hint_label.text = (
-			Loc.tr_pair("Enter relay URL once — works on PC & Browser.", "Укажите URL реле один раз — кроссплей Браузер ↔ ПК.")
+			Loc.tr_pair("Enter relay URL once — works on PC & Browser.", "Укажите URL реле один раз — кроссплей Браузер и ПК.")
 			if _use_ws_relay
 			else Loc.tr_pair("HOST chooses delay & stage. Direct UDP on LAN.", "ХОСТ задаёт задержку и арену. Прямой LAN UDP.")
 		)
@@ -604,7 +604,7 @@ func _refresh_all() -> void:
 
 	if _mode_btn != null:
 		if OS.has_feature("web"):
-			_mode_btn.text = Loc.tr_pair("WEB ↔ PC CROSS-PLAY", "КРОССПЛЕЙ WEB ↔ ПК")
+			_mode_btn.text = Loc.tr_pair("WEB / PC CROSS-PLAY", "КРОССПЛЕЙ WEB / ПК")
 			_mode_btn.disabled = true
 		else:
 			_mode_btn.text = (
@@ -649,20 +649,20 @@ func _refresh_all() -> void:
 func _build_ui() -> void:
 	add_child(CyberGridBackdrop.new())
 
-	_title_label = _make_label("", 13, Color(1.0, 0.88, 0.25, 1.0))
+	_title_label = _make_label("", 12, Color(1.0, 0.88, 0.25, 1.0))
 	_title_label.add_theme_constant_override(&"outline_size", 3)
 	_title_label.add_theme_color_override(&"font_outline_color", ArcadeStyle.INK)
 	ArcadeStyle.apply_text_gradient(_title_label)
 	_title_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_title_label.offset_top = 5.0
-	_title_label.offset_bottom = 23.0
+	_title_label.offset_top = 3.0
+	_title_label.offset_bottom = 20.0
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_title_label)
 
 	_subtitle_label = _make_label("", 7, Color(0.48, 0.88, 1.0, 0.95))
 	_subtitle_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_subtitle_label.offset_top = 23.0
-	_subtitle_label.offset_bottom = 35.0
+	_subtitle_label.offset_top = 20.0
+	_subtitle_label.offset_bottom = 32.0
 	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_subtitle_label)
 
@@ -670,54 +670,53 @@ func _build_ui() -> void:
 	add_child(_build_network_panel())
 
 	var buttons: HBoxContainer = HBoxContainer.new()
-	buttons.position = Vector2(14.0, 166.0)
-	buttons.size = Vector2(452.0, 24.0)
-	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.position = Vector2(12.0, 171.0)
+	buttons.size = Vector2(456.0, 22.0)
 	buttons.add_theme_constant_override(&"separation", 6)
 	add_child(buttons)
-	_host_btn = _make_button("", Vector2(106.0, 22.0), _on_host_pressed)
-	_join_btn = _make_button("", Vector2(106.0, 22.0), _on_join_pressed)
-	_cancel_btn = _make_button("", Vector2(106.0, 22.0), _on_cancel_pressed)
-	_back_btn = _make_button("", Vector2(106.0, 22.0), _on_back_pressed)
-	buttons.add_child(_host_btn)
-	buttons.add_child(_join_btn)
-	buttons.add_child(_cancel_btn)
-	buttons.add_child(_back_btn)
+	_host_btn = _make_button("", Vector2(0.0, 22.0), _on_host_pressed)
+	_join_btn = _make_button("", Vector2(0.0, 22.0), _on_join_pressed)
+	_cancel_btn = _make_button("", Vector2(0.0, 22.0), _on_cancel_pressed)
+	_back_btn = _make_button("", Vector2(0.0, 22.0), _on_back_pressed)
+	for btn: Button in [_host_btn, _join_btn, _cancel_btn, _back_btn]:
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		buttons.add_child(btn)
 
-	_status_label = _make_label("", 9, Color(0.95, 0.92, 0.6, 1.0))
-	_status_label.position = Vector2(14.0, 194.0)
-	_status_label.size = Vector2(452.0, 34.0)
+	_status_label = _make_label("", 8, Color(0.95, 0.92, 0.6, 1.0))
+	_status_label.position = Vector2(12.0, 197.0)
+	_status_label.size = Vector2(456.0, 28.0)
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status_label.clip_text = true
 	add_child(_status_label)
 
-	_footer_label = _make_label("", 7, Color(0.75, 0.8, 0.9, 0.85))
-	_footer_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_footer_label.offset_top = -32.0
-	_footer_label.offset_bottom = -3.0
-	_footer_label.offset_left = 10.0
-	_footer_label.offset_right = -10.0
+	_footer_label = _make_label("", 6, Color(0.75, 0.8, 0.9, 0.85))
+	_footer_label.position = Vector2(12.0, 229.0)
+	_footer_label.size = Vector2(456.0, 36.0)
 	_footer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_footer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_footer_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_footer_label.clip_text = true
 	add_child(_footer_label)
 
 	_refresh_static_texts()
 
 
 func _build_fighter_panel() -> PanelContainer:
-	var panel: PanelContainer = _make_panel(Vector2(14.0, 38.0), Vector2(214.0, 122.0), Color(0.28, 0.68, 1.0, 0.9))
+	var panel: PanelContainer = _make_panel(Vector2(12.0, 35.0), Vector2(218.0, 130.0), Color(0.28, 0.68, 1.0, 0.9), 6)
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override(&"separation", 4)
+	vbox.add_theme_constant_override(&"separation", 5)
 	panel.add_child(vbox)
 
 	_fighter_panel_title = _make_label("", 8, Color(0.5, 0.84, 1.0, 1.0))
+	_fighter_panel_title.clip_text = true
 	vbox.add_child(_fighter_panel_title)
 
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	vbox.add_child(row)
-	row.add_child(_make_button("◀", Vector2(18.0, 44.0), func() -> void: _cycle_fighter(-1)))
+	row.add_child(_make_button("<", Vector2(20.0, 44.0), func() -> void: _cycle_fighter(-1), true))
 
 	_fighter_portrait = TextureRect.new()
 	_fighter_portrait.custom_minimum_size = Vector2(44.0, 44.0)
@@ -728,24 +727,26 @@ func _build_fighter_panel() -> PanelContainer:
 	_fighter_name_label = _make_label("-", 11, Color(1.0, 0.94, 0.55, 1.0))
 	_fighter_name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_fighter_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_fighter_name_label.clip_text = true
 	row.add_child(_fighter_name_label)
-	row.add_child(_make_button("▶", Vector2(18.0, 44.0), func() -> void: _cycle_fighter(1)))
+	row.add_child(_make_button(">", Vector2(20.0, 44.0), func() -> void: _cycle_fighter(1), true))
 
 	_palette_btn = _make_button("", Vector2(0.0, 18.0), _toggle_palette)
 	vbox.add_child(_palette_btn)
 
 	_opponent_label = _make_label("", 8, Color(1.0, 0.58, 0.66, 1.0))
+	_opponent_label.clip_text = true
 	vbox.add_child(_opponent_label)
 	return panel
 
 
 func _build_network_panel() -> PanelContainer:
-	var panel: PanelContainer = _make_panel(Vector2(236.0, 38.0), Vector2(230.0, 122.0), Color(1.0, 0.32, 0.46, 0.9))
+	var panel: PanelContainer = _make_panel(Vector2(238.0, 35.0), Vector2(230.0, 130.0), Color(1.0, 0.32, 0.46, 0.9), 5)
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override(&"separation", 3)
+	vbox.add_theme_constant_override(&"separation", 4)
 	panel.add_child(vbox)
 
-	_mode_btn = _make_button("", Vector2(0.0, 16.0), _on_mode_pressed)
+	_mode_btn = _make_button("", Vector2(0.0, 18.0), _on_mode_pressed)
 	_mode_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var mode_row: Dictionary = _make_field_row("", _mode_btn)
 	_mode_caption = mode_row["caption"] as Label
@@ -755,8 +756,9 @@ func _build_network_panel() -> PanelContainer:
 	var server_row: HBoxContainer = HBoxContainer.new()
 	server_row.add_theme_constant_override(&"separation", 4)
 	_server_caption = _make_label("", 7, Color(0.85, 0.88, 0.95, 1.0))
-	_server_caption.custom_minimum_size = Vector2(46.0, 0.0)
+	_server_caption.custom_minimum_size = Vector2(44.0, 0.0)
 	_server_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_server_caption.clip_text = true
 	server_row.add_child(_server_caption)
 	_relay_edit = _make_line_edit(GameSettings.get_relay_url(ENetTransport.normalize_relay_url("")), "wss://.../ws")
 	_relay_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -771,8 +773,9 @@ func _build_network_panel() -> PanelContainer:
 	var room_row: HBoxContainer = HBoxContainer.new()
 	room_row.add_theme_constant_override(&"separation", 4)
 	_room_caption = _make_label("", 7, Color(0.85, 0.88, 0.95, 1.0))
-	_room_caption.custom_minimum_size = Vector2(46.0, 0.0)
+	_room_caption.custom_minimum_size = Vector2(44.0, 0.0)
 	_room_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_room_caption.clip_text = true
 	room_row.add_child(_room_caption)
 	_room_box = HBoxContainer.new()
 	_room_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -784,7 +787,7 @@ func _build_network_panel() -> PanelContainer:
 		if _copy_btn != null:
 			_copy_btn.disabled = (_room_edit.text.strip_edges() == "")
 	)
-	_copy_btn = _make_button("COPY", Vector2(46.0, 16.0), _on_copy_room_pressed)
+	_copy_btn = _make_button("COPY", Vector2(46.0, 18.0), _on_copy_room_pressed, true)
 	_room_box.add_child(_room_edit)
 	_room_box.add_child(_copy_btn)
 	room_row.add_child(_room_box)
@@ -798,37 +801,36 @@ func _build_network_panel() -> PanelContainer:
 	var delay_row: HBoxContainer = HBoxContainer.new()
 	delay_row.add_theme_constant_override(&"separation", 3)
 	_delay_caption = _make_label("", 7, Color(0.85, 0.88, 0.95, 1.0))
-	_delay_caption.custom_minimum_size = Vector2(46.0, 0.0)
+	_delay_caption.custom_minimum_size = Vector2(44.0, 0.0)
+	_delay_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_delay_caption.clip_text = true
 	delay_row.add_child(_delay_caption)
-	delay_row.add_child(_make_button("-", Vector2(16.0, 16.0), func() -> void: _change_delay(-1)))
+	delay_row.add_child(_make_button("-", Vector2(18.0, 18.0), func() -> void: _change_delay(-1), true))
 	_delay_label = _make_label("2f (33ms)", 7, Color(1.0, 0.94, 0.55, 1.0))
-	_delay_label.custom_minimum_size = Vector2(54.0, 0.0)
+	_delay_label.custom_minimum_size = Vector2(48.0, 0.0)
 	_delay_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_delay_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	delay_row.add_child(_delay_label)
-	delay_row.add_child(_make_button("+", Vector2(16.0, 16.0), func() -> void: _change_delay(1)))
-	_ping_btn = _make_button("SIM: OFF", Vector2(68.0, 16.0), _cycle_ping)
+	delay_row.add_child(_make_button("+", Vector2(18.0, 18.0), func() -> void: _change_delay(1), true))
+	_ping_btn = _make_button("SIM: OFF", Vector2(54.0, 18.0), _cycle_ping, true)
 	_ping_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	delay_row.add_child(_ping_btn)
 	vbox.add_child(delay_row)
 
-	_stage_btn = _make_button("? RANDOM", Vector2(0.0, 16.0), _cycle_stage)
+	_stage_btn = _make_button("? RANDOM", Vector2(0.0, 18.0), _cycle_stage)
 	_stage_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var stage_row: Dictionary = _make_field_row("", _stage_btn)
 	_stage_caption = stage_row["caption"] as Label
 	vbox.add_child(stage_row["row"] as HBoxContainer)
-
-	_net_hint_label = _make_label("", 6, Color(0.7, 0.75, 0.85, 0.85))
-	_net_hint_label.clip_text = true
-	vbox.add_child(_net_hint_label)
 	return panel
 
 
-func _make_panel(pos: Vector2, panel_size: Vector2, border: Color) -> PanelContainer:
+func _make_panel(pos: Vector2, panel_size: Vector2, border: Color, margin: int = 6) -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.position = pos
 	panel.size = panel_size
 	var st: StyleBoxFlat = ArcadeStyle.make_panel_box(border)
-	st.set_content_margin_all(6)
+	st.set_content_margin_all(margin)
 	panel.add_theme_stylebox_override(&"panel", st)
 	return panel
 
@@ -837,8 +839,9 @@ func _make_field_row(caption: String, field: Control) -> Dictionary:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	var lbl: Label = _make_label(caption, 7, Color(0.85, 0.88, 0.95, 1.0))
-	lbl.custom_minimum_size = Vector2(46.0, 0.0)
+	lbl.custom_minimum_size = Vector2(44.0, 0.0)
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.clip_text = true
 	row.add_child(lbl)
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(field)
@@ -849,7 +852,7 @@ func _make_line_edit(default_text: String, placeholder: String) -> LineEdit:
 	var edit: LineEdit = LineEdit.new()
 	edit.text = default_text
 	edit.placeholder_text = placeholder
-	edit.custom_minimum_size = Vector2(0.0, 16.0)
+	edit.custom_minimum_size = Vector2(0.0, 18.0)
 	edit.max_length = 96
 	ArcadeStyle.style_line_edit(edit, 7)
 	return edit
@@ -859,13 +862,24 @@ func _make_label(text_value: String, font_size: int, color: Color) -> Label:
 	return ArcadeStyle.make_label(text_value, font_size, color)
 
 
-func _make_button(text_value: String, min_size: Vector2, callback: Callable) -> Button:
+func _make_button(text_value: String, min_size: Vector2, callback: Callable, compact: bool = false) -> Button:
 	var btn: Button = Button.new()
 	btn.text = text_value
 	btn.custom_minimum_size = min_size
 	btn.focus_mode = Control.FOCUS_NONE
-	ArcadeStyle.style_button(btn, false, 7, 0.24)
-	btn.mouse_entered.connect(func() -> void: ArcadeStyle.style_button(btn, true, 7, 0.24))
-	btn.mouse_exited.connect(func() -> void: ArcadeStyle.style_button(btn, false, 7, 0.24))
+	btn.clip_text = not compact
+	_apply_lobby_btn_style(btn, false, compact)
+	btn.mouse_entered.connect(func() -> void: _apply_lobby_btn_style(btn, true, compact))
+	btn.mouse_exited.connect(func() -> void: _apply_lobby_btn_style(btn, false, compact))
 	btn.pressed.connect(callback)
 	return btn
+
+
+func _apply_lobby_btn_style(btn: Button, hovered: bool, compact: bool) -> void:
+	ArcadeStyle.style_button(btn, hovered, 7, 0.12 if compact else 0.20)
+	var sb: StyleBoxFlat = btn.get_theme_stylebox(&"normal") as StyleBoxFlat
+	if sb != null:
+		sb.content_margin_left = 3.0 if compact else 5.0
+		sb.content_margin_right = 3.0 if compact else 5.0
+		sb.content_margin_top = 1.0
+		sb.content_margin_bottom = 1.0

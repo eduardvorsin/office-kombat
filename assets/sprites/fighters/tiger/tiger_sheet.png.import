@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqdg0hmq0tfp1"
-path="res://.godot/imported/assanal_sheet.png-ad0e47297129e4c8b7ad053358518bb8.ctex"
+path="res://.godot/imported/tiger_sheet.png-00e9110ba20953d58bcfa06198329c43.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/tiger/tiger_sheet.png"
-dest_files=["res://.godot/imported/assanal_sheet.png-ad0e47297129e4c8b7ad053358518bb8.ctex"]
+dest_files=["res://.godot/imported/tiger_sheet.png-00e9110ba20953d58bcfa06198329c43.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cisok2unhpfxq"
-path="res://.godot/imported/stasie_portrait.png-5226ea277b849ba2ef6f4c41a09ecccd.ctex"
+path="res://.godot/imported/phantom_portrait.png-f6c501731c2954682047053601780bae.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/sprites/fighters/phantom/phantom_portrait.png"
-dest_files=["res://.godot/imported/stasie_portrait.png-5226ea277b849ba2ef6f4c41a09ecccd.ctex"]
+dest_files=["res://.godot/imported/phantom_portrait.png-f6c501731c2954682047053601780bae.ctex"]
 
 [params]
 

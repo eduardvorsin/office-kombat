@@ -191,7 +191,7 @@ func _fill_side(is_p1: bool, data: FighterData, tag: String) -> void:
 	if data != null:
 		info_parts.append(Loc.tr_pair("HP %d", "ХП %d") % data.max_hp)
 		if not data.special_moves.is_empty() and data.special_moves[0] != null:
-			info_parts.append("★ " + Loc.move_name(data.special_moves[0]))
+			info_parts.append(Loc.move_name(data.special_moves[0]))
 	info.text = "   •   ".join(info_parts)
 
 
